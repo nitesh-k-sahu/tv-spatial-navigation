@@ -1,0 +1,21 @@
+{
+  "name": "tv-spatial-navigation",
+  "version": "1.2.0",
+  "description": "Zoneless, signal-based spatial (D-pad) navigation for (Angular) smart-TV apps",
+  "keywords": ["angular", "tv", "smart-tv", "spatial-navigation", "d-pad", "remote-conterol", "focus", "keyboard-navigation", "android-tv", "signal", "zoneless"],
+  "author": "Nitesh Kumar Sahu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nitesh-k-sahu/tv-spatial-navigation.git"
+  },
+  "homepage": "https://www.npmjs.com/package/tv-spatial-navigation",
+  "peerDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

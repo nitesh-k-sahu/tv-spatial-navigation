@@ -1,0 +1,15 @@
+<h1>TV Nav Demo — Layer 6</h1>
+<p>.....key hints .......</p>
+<!-- <p> <strong>&larr; / &rarr;</strong> within a row. <strong>&uarr; / &darr;</strong> between rows . <strong>Enter</strong> to activate</p> -->
+
+<p class="status"> Last activated: <strong> {{ lastActivated() }} </strong></p>
+
+<div class="layout">
+  <app-sidebar />
+<div class="contetnt">
+<app-row rowId="row-1" label="A" [cards]="[1,2,3,4,5]" (activated) = "lastActivated.set($event)" />
+<button (click)="hideB.set(!hideB())">toggle row B ({{hideB() ? 'hidden' : 'shown'}})</button>
+<app-row rowId="row-2" label="B" [cards]="[1,2,3,4]" [style.display]="hideB() ? 'none' : ''" (activated)="lastActivated.set($event)" />
+<app-row rowId="row-3" label="C" [cards]="[1,2,3,4,5,6]" (activated)="lastActivated.set($event)"/>
+</div>
+</div>
