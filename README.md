@@ -1,59 +1,77 @@
-# TvSpatialNavigation
+# tv-spatial-navigation
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+> Zoneless, signal-based spatial (D-pad) navigation for Angular smart-TV apps.
 
-## Development server
+[![npm version](https://img.shields.io/npm/v/tv-spatial-navigation)](https://www.npmjs.com/package/tv-spatial-navigation)
+[![license](https://img.shields.io/npm/l/tv-spatial-navigation)](./LICENSE)
+[![Angular](https://img.shields.io/badge/Angular-21%2B-dd0031)](https://angular.dev)
 
-To start a local development server, run:
+On a smart TV there's no touch and no mouse — users move a highlight around the screen
+with the arrow keys of a remote's D-pad. This library owns that highlight: you register
+your rows, and it decides where focus goes when the user presses ← ↑ → ↓, based on where
+things actually sit on screen.
 
-```bash
-ng serve
-```
+Extracted from a production Angular smart-TV streaming app (Android TV / Tizen / webOS).
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**📦 On npm:** [`tv-spatial-navigation`](https://www.npmjs.com/package/tv-spatial-navigation)
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Features
 
-```bash
-ng generate component component-name
-```
+- **Zoneless & signal-based** — focus state is an Angular `signal`; works in both zoneless and zone-based apps, no `Zone.js` required.
+- **Spatial arrow-key navigation** — ← / → within a row, ↑ / ↓ between rows, ordered by real on-screen position.
+- **Sidebar / content zones** with focus memory across zones.
+- **Skips hidden rows** (`display:none` / `visibility:hidden`).
+- **Device gating** — auto-detects TV devices (`isTV()`) and stays inert elsewhere.
+- **Boundary signals** and **vertical-only auto-scroll**.
+- **Tiny** — zero runtime deps beyond Angular and `tslib`.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Install (in your own app)
 
 ```bash
-ng test
+npm install tv-spatial-navigation
 ```
 
-## Running end-to-end tests
+Full usage, Quick Start, and API reference:
+**[`projects/tv-spatial-navigation/README.md`](./projects/tv-spatial-navigation/README.md)**
 
-For end-to-end (e2e) testing, run:
+> On a desktop browser the library stays inert by design (it only activates on detected
+> TV devices). To try it anywhere, opt in once: `constructor(nav: TvNavigationService) { nav.setEnabled(true); }`
+
+## Run the demo locally
+
+This repo includes a demo app that exercises the library — rows, a sidebar, focus memory,
+and the Layer 7 polish.
 
 ```bash
-ng e2e
+# 1. clone and install
+git clone https://github.com/nitesh-k-sahu/tv-spatial-navigation.git
+cd tv-spatial-navigation
+npm install
+
+# 2. build the library
+ng build tv-spatial-navigation
+
+# 3. run the demo (http://localhost:4200)
+ng serve demo
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Then use the arrow keys: ← / → move within a row, ↑ / ↓ between rows, ← at the first card
+opens the sidebar, **Enter** activates the focused item.
 
-## Additional Resources
+## Project structure
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+projects/
+├─ tv-spatial-navigation/   # the published library (the npm package)
+│  └─ src/lib/tv-navigation.service.ts
+└─ demo/                    # a test app that consumes the library
+```
+
+The library is built with `ng build tv-spatial-navigation` into `dist/tv-spatial-navigation`,
+and that build output is what gets published to npm (`cd dist/tv-spatial-navigation && npm publish`).
+
+## License
+
+MIT © Nitesh Kumar Sahu
